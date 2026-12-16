@@ -8,7 +8,7 @@ RUN npm install --force
 
 COPY . .
 
-ARG NEXT_PUBLIC_API_URL=http://localhost:8081
+ARG NEXT_PUBLIC_API_URL=https://shop-api-74g6.onrender.com
 ARG NEXT_PUBLIC_GOOGLE_CLIENT_ID=""
 ARG NEXT_PUBLIC_GOOGLE_API_KEY=""
 

@@ -1,11 +1,13 @@
 const normalizeBaseUrl = (url: string) => url.replace(/\/+$/, "");
 
+const DEFAULT_API_BASE = "https://shop-api-74g6.onrender.com";
+
 /**
  * Browser-accessible backend API base URL.
  * Set NEXT_PUBLIC_API_URL in Netlify / hosting environment variables.
  */
 export const API_BASE = normalizeBaseUrl(
-  process.env.NEXT_PUBLIC_API_URL || "http://localhost:8081"
+  process.env.NEXT_PUBLIC_API_URL || DEFAULT_API_BASE
 );
 
 /**
@@ -13,7 +15,7 @@ export const API_BASE = normalizeBaseUrl(
  * Uses API_URL if explicitly set, otherwise falls back to NEXT_PUBLIC_API_URL.
  */
 export const SERVER_API_BASE = normalizeBaseUrl(
-  process.env.API_URL || process.env.NEXT_PUBLIC_API_URL || "http://localhost:8081"
+  process.env.API_URL || process.env.NEXT_PUBLIC_API_URL || DEFAULT_API_BASE
 );
 
 /**
