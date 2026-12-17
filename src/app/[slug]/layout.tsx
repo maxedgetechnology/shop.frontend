@@ -12,6 +12,7 @@ import {
 import { StorefrontProvider, useStorefront, palettes } from "./StorefrontContext";
 import GoogleLoginButton from "../../components/GoogleLoginButton";
 import StorefrontInstallPrompt from "./StorefrontInstallPrompt";
+import FreshMarketLayout from "./templates/fresh-market/FreshMarketLayout";
 
 interface LayoutContentProps {
   children: React.ReactNode;
@@ -257,20 +258,32 @@ const LayoutContent: React.FC<LayoutContentProps> = ({ children }) => {
     selectedFont = "Inter";
   }
 
+  const isFreshMarket = config.template === "fresh-market";
+
   return (
     <div
-      style={{
-        backgroundColor: selectedTheme.bg,
-        color: selectedTheme.textForest,
-        fontFamily: `${selectedFont}, sans-serif`,
-      }}
-      className="min-h-screen flex flex-col font-sans selection:bg-[#EAA542] selection:text-white transition-colors duration-300"
+      style={
+        isFreshMarket
+          ? undefined
+          : {
+              backgroundColor: selectedTheme.bg,
+              color: selectedTheme.textForest,
+              fontFamily: `${selectedFont}, sans-serif`,
+            }
+      }
+      className={
+        isFreshMarket
+          ? "min-h-screen flex flex-col"
+          : "min-h-screen flex flex-col font-sans selection:bg-[#EAA542] selection:text-white transition-colors duration-300"
+      }
     >
-      {/* Dynamic Font Loader Link */}
-      <link
-        rel="stylesheet"
-        href={`https://fonts.googleapis.com/css2?family=${selectedFont.replace(" ", "+")}:wght@300;400;500;600;700&display=swap`}
-      />
+      {/* Dynamic Font Loader Link (Default template) */}
+      {!isFreshMarket && (
+        <link
+          rel="stylesheet"
+          href={`https://fonts.googleapis.com/css2?family=${selectedFont.replace(" ", "+")}:wght@300;400;500;600;700&display=swap`}
+        />
+      )}
 
       {/* Dynamic Merchant PWA Manifest & Apple Touch meta tags */}
       <link rel="manifest" href={`/api/manifest/${slug}`} />
@@ -280,7 +293,8 @@ const LayoutContent: React.FC<LayoutContentProps> = ({ children }) => {
       <meta name="apple-mobile-web-app-title" content={storeName} />
       <link rel="apple-touch-icon" href={config.logoImg || "/my247shop-logo.png"} />
 
-      {/* Dynamic Style Overrides for Custom Primary Color & Border Radius */}
+      {/* Dynamic Style Overrides for Custom Primary Color & Border Radius (Default template only) */}
+      {!isFreshMarket && (
       <style>{`
         ${config.borderRadius === 'none' ? `
           .rounded-3xl, .rounded-2xl, .rounded-xl, .rounded-lg, .rounded-md, .rounded-full, .rounded-\\[2\\.5rem\\], .rounded-\\[2rem\\], .rounded-full {
@@ -319,6 +333,7 @@ const LayoutContent: React.FC<LayoutContentProps> = ({ children }) => {
           }
         ` : ''}
       `}</style>
+      )}
 
       {/* ═══ PREMIUM CAMPAIGN BANNERS ═══ */}
 
@@ -404,6 +419,12 @@ const LayoutContent: React.FC<LayoutContentProps> = ({ children }) => {
         </div>
       )}
 
+      {isFreshMarket ? (
+        <FreshMarketLayout hasActiveLiveStream={hasActiveLiveStream}>
+          {children}
+        </FreshMarketLayout>
+      ) : (
+      <>
       {/* --- HEADER --- */}
       <header
         style={{
@@ -852,6 +873,8 @@ const LayoutContent: React.FC<LayoutContentProps> = ({ children }) => {
           </div>
         </div>
       </footer>
+      </>
+      )}
 
       {/* --- CART SLIDER --- */}
       {cartOpen && (

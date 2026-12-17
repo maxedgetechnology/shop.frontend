@@ -9,6 +9,7 @@ import {
 } from "lucide-react";
 import { useStorefront } from "./StorefrontContext";
 import CleanUsersChatPage from "../chat/page";
+import FreshMarketHome from "./templates/fresh-market/FreshMarketHome";
 
 const imgUrl = (img: string) => {
   if (!img) return "https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=600&q=80";
@@ -69,6 +70,10 @@ export default function StorefrontHomePage() {
   const displayHighlightProducts = featuredCreations.length > 0
     ? featuredCreations.slice(0, 3)
     : products.slice(0, 3);
+
+  if (config?.template === "fresh-market") {
+    return <FreshMarketHome />;
+  }
 
   return (
     <div className="space-y-1">

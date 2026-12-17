@@ -18,6 +18,7 @@ export interface SiteConfig {
   userId: string;
   slug: string;
   primaryColor?: string;
+  template?: "default" | "fresh-market";
   themeType?: "classic" | "fashion" | "minimal";
   borderRadius?: "none" | "rounded" | "pill";
   backgroundColor?: string;
@@ -201,6 +202,12 @@ export interface StorefrontContextProps {
   setSelectedProductForDetails: (product: Product | null) => void;
   showPrices: boolean;
   chatPhone: string;
+
+  // Saved List / Wishlist (used by Fresh Market template)
+  wishlist: string[];
+  toggleWishlist: (productId: string) => void;
+  wishlistOpen: boolean;
+  setWishlistOpen: (open: boolean) => void;
 }
 
 const StorefrontContext = createContext<StorefrontContextProps | undefined>(undefined);
@@ -348,6 +355,32 @@ export const StorefrontProvider: React.FC<{ slug: string; children: React.ReactN
   const [showBirthdayBanner, setShowBirthdayBanner] = useState(false);
   const [showAbandonedCartReminder, setShowAbandonedCartReminder] = useState(false);
   const [installModalOpen, setInstallModalOpen] = useState(false);
+
+  // Saved List / Wishlist (persisted per store slug)
+  const [wishlist, setWishlist] = useState<string[]>([]);
+  const [wishlistOpen, setWishlistOpen] = useState(false);
+
+  useEffect(() => {
+    if (!slug) return;
+    try {
+      const saved = safeStorage.getItem(`sf_wish_${slug}`);
+      setWishlist(saved ? JSON.parse(saved) : []);
+    } catch {
+      setWishlist([]);
+    }
+  }, [slug]);
+
+  const toggleWishlist = (productId: string) => {
+    setWishlist((prev) => {
+      const next = prev.includes(productId)
+        ? prev.filter((id) => id !== productId)
+        : [...prev, productId];
+      try {
+        if (slug) safeStorage.setItem(`sf_wish_${slug}`, JSON.stringify(next));
+      } catch {}
+      return next;
+    });
+  };
 
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
@@ -1358,6 +1391,10 @@ export const StorefrontProvider: React.FC<{ slug: string; children: React.ReactN
         enabledCampaigns,
         showPrices,
         chatPhone,
+        wishlist,
+        toggleWishlist,
+        wishlistOpen,
+        setWishlistOpen,
       }}
     >
       {children}

@@ -1,8 +1,9 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, Suspense } from "react";
 import { Search, Utensils, Plus } from "lucide-react";
 import { useStorefront } from "../StorefrontContext";
+import FreshMarketShop from "../templates/fresh-market/FreshMarketShop";
 
 const imgUrl = (img: string) => {
   if (!img) return "https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=600&q=80";
@@ -36,6 +37,14 @@ export default function StorefrontMenuPage() {
       (prod.desc && prod.desc.toLowerCase().includes(searchQuery.toLowerCase()));
     return matchesCategory && matchesSearch;
   });
+
+  if (config?.template === "fresh-market") {
+    return (
+      <Suspense fallback={<div className="min-h-screen bg-[#F7FAF8]" />}>
+        <FreshMarketShop />
+      </Suspense>
+    );
+  }
 
   return (
     <div className="py-8 sm:py-12 max-w-6xl mx-auto px-4 sm:px-6 md:px-16 space-y-8 sm:space-y-12">

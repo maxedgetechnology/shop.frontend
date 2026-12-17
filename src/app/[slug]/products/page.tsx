@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useMemo, useEffect, useRef } from "react";
+import React, { useState, useMemo, useEffect, useRef, Suspense } from "react";
 import { useParams, useRouter } from "next/navigation";
 import {
   Search, ShoppingBag, Plus, X, SlidersHorizontal,
@@ -8,6 +8,7 @@ import {
 } from "lucide-react";
 import { useStorefront } from "../StorefrontContext";
 import CleanUsersChatPage from "../../chat/page";
+import FreshMarketShop from "../templates/fresh-market/FreshMarketShop";
 
 const imgUrl = (img: string) => {
   if (!img) return "https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=600&q=80";
@@ -159,6 +160,14 @@ export default function StorefrontProductsPage() {
   const activeCategoryName = activeCategory === "all"
     ? "All Products"
     : categories.find((c) => c._id === activeCategory)?.name || "Products";
+
+  if (config?.template === "fresh-market") {
+    return (
+      <Suspense fallback={<div className="min-h-screen bg-[#F7FAF8]" />}>
+        <FreshMarketShop />
+      </Suspense>
+    );
+  }
 
   return (
     <div style={{ backgroundColor: selectedTheme.bg, minHeight: "100vh" }} className="pb-24 md:pb-32">

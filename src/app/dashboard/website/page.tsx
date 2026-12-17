@@ -3,7 +3,7 @@
 import { apiUrl } from "@/lib/api";
 import React, { useState, useEffect } from "react";
 import {
-  Save, Upload, Globe, Eye, Monitor, Smartphone, Loader2, AlertCircle, Film
+  Save, Upload, Globe, Eye, Monitor, Smartphone, Loader2, AlertCircle, Film, LayoutTemplate, CheckCircle2, Leaf, Search
 } from "lucide-react";
 import { TextField } from "@/components/ui/TextField";
 import { Button } from "@/components/ui/Button";
@@ -33,6 +33,7 @@ export default function WebsitePage() {
   const [palette, setPalette] = useState<ThemePalette>("classic");
   const [fontFamily, setFontFamily] = useState("Playfair Display");
   const [primaryColor, setPrimaryColor] = useState("");
+  const [template, setTemplate] = useState<"default" | "fresh-market">("default");
   const [themeType, setThemeType] = useState<"classic" | "fashion" | "minimal">("classic");
   const [borderRadius, setBorderRadius] = useState<"none" | "rounded" | "pill">("rounded");
   const [backgroundColor, setBackgroundColor] = useState("");
@@ -83,6 +84,7 @@ export default function WebsitePage() {
         setPalette(webData.palette ?? "classic");
         setFontFamily(webData.fontFamily ?? "Playfair Display");
         setPrimaryColor(webData.primaryColor ?? "");
+        setTemplate(webData.template === "fresh-market" ? "fresh-market" : "default");
         setThemeType(webData.themeType ?? "classic");
         setBorderRadius(webData.borderRadius ?? "rounded");
         setBackgroundColor(webData.backgroundColor ?? "");
@@ -174,6 +176,7 @@ export default function WebsitePage() {
         metaDesc,
         keywords,
         primaryColor,
+        template,
         themeType,
         borderRadius,
         backgroundColor,
@@ -197,7 +200,8 @@ export default function WebsitePage() {
         localStorage.setItem("website_slug", saved.slug);
       }
 
-      const liveUrl = saved?.slug ? `localhost:3000/${saved.slug}` : "your site";
+      const origin = typeof window !== "undefined" ? window.location.origin : "https://my247.shop";
+      const liveUrl = saved?.slug ? `${origin}/${saved.slug}` : "your site";
       triggerToast(`Published! Live at ${liveUrl}`);
     } catch (err: any) {
       triggerToast(err.message || "Error saving website settings");
@@ -308,6 +312,74 @@ export default function WebsitePage() {
 
           {/* Left Side: Editor Form (3 Cols) */}
           <div className="xl:col-span-3 space-y-6">
+
+            {/* Section 0: Storefront Template Selector */}
+            <section className="bg-cream rounded-2xl border border-sand/15 p-5 shadow-sm space-y-4">
+              <div className="flex items-center justify-between border-b border-sand/10 pb-2">
+                <h2 className="text-xs font-bold text-text-secondary uppercase tracking-wider flex items-center gap-1.5">
+                  <LayoutTemplate className="w-4 h-4 text-forest" /> Storefront Template
+                </h2>
+                <span className="text-[10px] font-semibold text-bark/50">
+                  Switch templates anytime without losing your catalog
+                </span>
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                {[
+                  {
+                    id: "default" as const,
+                    name: "Default Storefront",
+                    badge: "Default",
+                    badgeClass: "bg-forest/10 text-forest",
+                    desc: "All-purpose storefront template with Classic, Fashion Editorial, and Modern Minimalist aesthetics.",
+                    accentPreview: "from-[#1B4235] to-[#2c5e4d]",
+                  },
+                  {
+                    id: "fresh-market" as const,
+                    name: "Fresh Market",
+                    badge: "New",
+                    badgeClass: "bg-emerald-600 text-white",
+                    desc: "Supermarket & grocery template featuring an aisle navigation bar, live search, bento hero, quick-add steppers, saved list, and filterable catalog.",
+                    accentPreview: "from-emerald-900 via-emerald-700 to-teal-700",
+                  },
+                ].map((tpl) => {
+                  const active = template === tpl.id;
+                  return (
+                    <button
+                      key={tpl.id}
+                      type="button"
+                      onClick={() => setTemplate(tpl.id)}
+                      disabled={saving}
+                      className={`group rounded-2xl border p-4 text-left transition-all cursor-pointer flex flex-col justify-between gap-3 ${
+                        active
+                          ? "border-forest bg-forest/5 ring-2 ring-forest/20 shadow-sm"
+                          : "border-sand/20 bg-ivory hover:border-forest/40 hover:bg-sand/5"
+                      }`}
+                    >
+                      <div className="space-y-2.5">
+                        <div className={`h-14 w-full rounded-xl bg-gradient-to-r ${tpl.accentPreview} p-2.5 flex items-end justify-between`}>
+                          <span className="text-[10px] font-bold text-white/90 tracking-wide">
+                            {tpl.id === "fresh-market" ? "Aisles · Search · Basket" : "Hero · Featured · Reviews"}
+                          </span>
+                          {active && (
+                            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-white text-forest text-[9px] font-extrabold shadow-xs">
+                              <CheckCircle2 className="w-3 h-3" /> Active
+                            </span>
+                          )}
+                        </div>
+                        <div className="flex items-center justify-between gap-2">
+                          <span className="text-sm font-bold text-bark">{tpl.name}</span>
+                          <span className={`text-[9px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-full ${tpl.badgeClass}`}>
+                            {tpl.badge}
+                          </span>
+                        </div>
+                        <p className="text-[11px] text-bark/65 leading-relaxed">{tpl.desc}</p>
+                      </div>
+                    </button>
+                  );
+                })}
+              </div>
+            </section>
 
             {/* Section 1: Hero Banner */}
             <section className="bg-cream rounded-2xl border border-sand/15 p-5 shadow-sm space-y-4">
@@ -779,6 +851,106 @@ export default function WebsitePage() {
                 )}
 
                 {/* Website Mock Contents */}
+                {template === "fresh-market" ? (
+                  <div className="w-full h-full overflow-y-auto overflow-x-hidden flex flex-col relative text-xs scrollbar-none pt-4 bg-[#F7FAF8] text-slate-900">
+                    {/* Utility strip */}
+                    <div className="bg-emerald-950 text-emerald-100 px-3 py-1.5 text-[8px] font-semibold flex items-center justify-between">
+                      <span className="truncate">Fresh Market · Fast Fulfillment</span>
+                      <span className="text-amber-300 font-extrabold shrink-0">Browse Store</span>
+                    </div>
+                    {/* Sticky Market Header */}
+                    <header className="bg-white border-b border-slate-200 px-3 py-2 space-y-1.5">
+                      <div className="flex items-center justify-between gap-2">
+                        <div className="flex items-center gap-1.5 min-w-0">
+                          {logoImg && isValidImageSrc(logoImg) ? (
+                            <img src={logoImg} alt="Logo" className="w-5 h-5 rounded-lg object-cover shrink-0" />
+                          ) : (
+                            <span
+                              className="w-5 h-5 rounded-lg bg-emerald-600 text-white flex items-center justify-center shrink-0"
+                              style={{ backgroundColor: primaryColor || undefined }}
+                            >
+                              <Leaf className="w-3 h-3" />
+                            </span>
+                          )}
+                          <span className="font-serif font-bold text-[11px] text-slate-900 truncate">{businessName}</span>
+                        </div>
+                        <span
+                          className="px-2 py-1 rounded-lg bg-emerald-600 text-white text-[8px] font-extrabold shrink-0"
+                          style={{ backgroundColor: primaryColor || undefined }}
+                        >
+                          Basket (0)
+                        </span>
+                      </div>
+                      <div className="flex items-center gap-1.5 bg-slate-100 border border-slate-200 rounded-lg px-2 py-1 text-[9px] text-slate-400">
+                        <Search className="w-2.5 h-2.5" />
+                        <span className="truncate">Search aisles &amp; products...</span>
+                      </div>
+                    </header>
+                    {/* Bento Hero */}
+                    {showHero && (
+                      <div className="p-2.5">
+                        <div className="relative rounded-2xl overflow-hidden bg-gradient-to-br from-emerald-950 via-emerald-900 to-teal-900 text-white p-3.5 space-y-1.5">
+                          {coverImg && isValidImageSrc(coverImg) && (
+                            <img src={coverImg} alt="Cover" className="absolute inset-0 w-full h-full object-cover opacity-30 mix-blend-overlay" />
+                          )}
+                          <span className="relative z-10 inline-block px-2 py-0.5 rounded-full bg-amber-400 text-slate-950 text-[7px] font-extrabold uppercase">
+                            Fresh Market
+                          </span>
+                          <h3 className="relative z-10 font-serif text-xs font-bold leading-snug">
+                            {heroTitle || `Welcome to ${businessName}`}
+                          </h3>
+                          <p className="relative z-10 text-[8px] text-emerald-100/90 line-clamp-2">
+                            {heroSubtitle || "Fresh groceries, pantry staples, and everyday essentials."}
+                          </p>
+                          <span className="relative z-10 inline-block mt-1 px-2.5 py-1 rounded-lg bg-amber-400 text-slate-950 text-[8px] font-extrabold">
+                            Start Shopping →
+                          </span>
+                        </div>
+                      </div>
+                    )}
+                    {/* Aisle pills */}
+                    <div className="px-2.5 pb-2 flex gap-1.5 overflow-x-auto scrollbar-none">
+                      {["All Aisles", "Produce", "Bakery", "Drinks"].map((label, i) => (
+                        <span
+                          key={label}
+                          className={`px-2 py-1 rounded-lg text-[8px] font-bold shrink-0 ${
+                            i === 0 ? "bg-emerald-600 text-white" : "bg-white border border-slate-200 text-slate-700"
+                          }`}
+                          style={i === 0 && primaryColor ? { backgroundColor: primaryColor } : undefined}
+                        >
+                          {label}
+                        </span>
+                      ))}
+                    </div>
+                    {/* Product cards */}
+                    <div className="px-2.5 pb-3 grid grid-cols-2 gap-2 flex-1">
+                      {(products.length > 0 ? products.slice(0, 4) : [
+                        { name: "Fresh Essentials", price: 4.5 },
+                        { name: "Market Favorite", price: 6.99 },
+                      ]).map((item: any, idx: number) => (
+                        <div key={idx} className="bg-white rounded-xl border border-slate-200 p-2 flex flex-col justify-between gap-1.5">
+                          <div className="h-12 rounded-lg bg-emerald-50 overflow-hidden">
+                            {item.img && isValidImageSrc(item.img) ? (
+                              <img src={item.img} alt={item.name} className="w-full h-full object-cover" />
+                            ) : null}
+                          </div>
+                          <p className="text-[9px] font-extrabold text-slate-900 truncate">{item.name}</p>
+                          <div className="flex items-center justify-between">
+                            <span className="text-[8px] font-bold text-emerald-700">
+                              {item.price > 0 ? `£${Number(item.price).toFixed(2)}` : "Chat"}
+                            </span>
+                            <span className="px-1.5 py-0.5 rounded bg-emerald-50 text-emerald-700 text-[7px] font-extrabold border border-emerald-200">
+                              + Add
+                            </span>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                    <footer className="bg-slate-950 text-slate-400 p-2.5 text-center text-[8px]">
+                      © {new Date().getFullYear()} {businessName}
+                    </footer>
+                  </div>
+                ) : (
                 <div 
                   className={`w-full h-full overflow-y-auto overflow-x-hidden flex flex-col relative text-xs scrollbar-none pt-4`}
                   style={{ 
@@ -993,6 +1165,7 @@ export default function WebsitePage() {
                   </footer>
 
                 </div>
+                )}
 
               </div>
             </div>
