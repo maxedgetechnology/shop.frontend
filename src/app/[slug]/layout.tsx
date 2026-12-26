@@ -13,6 +13,7 @@ import { StorefrontProvider, useStorefront, palettes } from "./StorefrontContext
 import GoogleLoginButton from "../../components/GoogleLoginButton";
 import StorefrontInstallPrompt from "./StorefrontInstallPrompt";
 import FreshMarketLayout from "./templates/fresh-market/FreshMarketLayout";
+import ComingSoonScreen from "../../components/ComingSoonScreen";
 import { getGoogleMapsDirectionsUrl } from "@/lib/maps";
 
 interface LayoutContentProps {
@@ -236,6 +237,29 @@ const LayoutContent: React.FC<LayoutContentProps> = ({ children }) => {
   }
 
   const storeName = paymentSettings?.businessName || config.metaTitle?.split("|")[0]?.trim() || config.slug || "My Store";
+
+  if (config.comingSoon) {
+    const comingSoonBrandName =
+      (paymentSettings?.businessName && paymentSettings.businessName !== "My 247Shop"
+        ? paymentSettings.businessName
+        : "") ||
+      config.heroTitle ||
+      config.metaTitle?.split("|")[0]?.trim() ||
+      config.slug ||
+      "My Store";
+
+    return (
+      <ComingSoonScreen
+        storeName={comingSoonBrandName}
+        logoImg={config.logoImg}
+        coverImg={config.coverImg}
+        message={config.comingSoonMessage}
+        phone={paymentSettings?.chatToBuyPhone || paymentSettings?.phone}
+        email={paymentSettings?.email}
+        address={paymentSettings?.address}
+      />
+    );
+  }
 
   const isLinkActive = (path: string) => {
     if (path === "") return pathname === `/${slug}`;

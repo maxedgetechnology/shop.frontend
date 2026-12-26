@@ -34,6 +34,8 @@ export default function WebsitePage() {
   const [fontFamily, setFontFamily] = useState("Playfair Display");
   const [primaryColor, setPrimaryColor] = useState("");
   const [template, setTemplate] = useState<"default" | "fresh-market">("default");
+  const [comingSoon, setComingSoon] = useState(false);
+  const [comingSoonMessage, setComingSoonMessage] = useState("");
   const [themeType, setThemeType] = useState<"classic" | "fashion" | "minimal">("classic");
   const [borderRadius, setBorderRadius] = useState<"none" | "rounded" | "pill">("rounded");
   const [backgroundColor, setBackgroundColor] = useState("");
@@ -85,6 +87,8 @@ export default function WebsitePage() {
         setFontFamily(webData.fontFamily ?? "Playfair Display");
         setPrimaryColor(webData.primaryColor ?? "");
         setTemplate(webData.template === "fresh-market" ? "fresh-market" : "default");
+        setComingSoon(Boolean(webData.comingSoon));
+        setComingSoonMessage(webData.comingSoonMessage ?? "");
         setThemeType(webData.themeType ?? "classic");
         setBorderRadius(webData.borderRadius ?? "rounded");
         setBackgroundColor(webData.backgroundColor ?? "");
@@ -177,6 +181,8 @@ export default function WebsitePage() {
         keywords,
         primaryColor,
         template,
+        comingSoon,
+        comingSoonMessage,
         themeType,
         borderRadius,
         backgroundColor,
@@ -379,6 +385,43 @@ export default function WebsitePage() {
                   );
                 })}
               </div>
+            </section>
+
+            {/* Section 0.5: Coming Soon Mode */}
+            <section className="bg-cream rounded-2xl border border-sand/15 p-5 shadow-sm space-y-4">
+              <div className="flex items-center justify-between gap-4">
+                <div>
+                  <h2 className="text-xs font-bold text-text-secondary uppercase tracking-wider">Coming Soon Mode</h2>
+                  <p className="text-[11px] text-bark/60 mt-0.5">
+                    Display a branded &ldquo;Coming Soon&rdquo; landing page to visitors while your store is being prepared.
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setComingSoon(!comingSoon)}
+                  disabled={saving}
+                  className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out outline-none ${
+                    comingSoon ? "bg-amber-500" : "bg-neutral-300"
+                  }`}
+                >
+                  <span
+                    className={`pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow ring-0 transition duration-200 ease-in-out ${
+                      comingSoon ? "translate-x-5" : "translate-x-0"
+                    }`}
+                  />
+                </button>
+              </div>
+              {comingSoon && (
+                <TextField
+                  label="Custom Coming Soon Message (Optional)"
+                  type="textarea"
+                  rows={2}
+                  value={comingSoonMessage}
+                  onChange={e => setComingSoonMessage(e.target.value)}
+                  disabled={saving}
+                  placeholder="e.g. We are putting the final touches on our online shop — launching very soon!"
+                />
+              )}
             </section>
 
             {/* Section 1: Hero Banner */}

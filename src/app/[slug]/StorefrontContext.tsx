@@ -19,6 +19,8 @@ export interface SiteConfig {
   slug: string;
   primaryColor?: string;
   template?: "default" | "fresh-market";
+  comingSoon?: boolean;
+  comingSoonMessage?: string;
   themeType?: "classic" | "fashion" | "minimal";
   borderRadius?: "none" | "rounded" | "pill";
   backgroundColor?: string;
