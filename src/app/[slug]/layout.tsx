@@ -13,6 +13,7 @@ import { StorefrontProvider, useStorefront, palettes } from "./StorefrontContext
 import GoogleLoginButton from "../../components/GoogleLoginButton";
 import StorefrontInstallPrompt from "./StorefrontInstallPrompt";
 import FreshMarketLayout from "./templates/fresh-market/FreshMarketLayout";
+import { getGoogleMapsDirectionsUrl } from "@/lib/maps";
 
 interface LayoutContentProps {
   children: React.ReactNode;
@@ -771,9 +772,15 @@ const LayoutContent: React.FC<LayoutContentProps> = ({ children }) => {
                 </p>
               )}
               {paymentSettings?.address && (
-                <p className="flex items-start gap-2 line-clamp-2">
+                <a
+                  href={getGoogleMapsDirectionsUrl(paymentSettings.address)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-start gap-2 line-clamp-2 hover:underline"
+                  title="Get Google Maps directions"
+                >
                   <MapPin className="w-3.5 h-3.5 shrink-0 mt-0.5" /> {paymentSettings.address}
-                </p>
+                </a>
               )}
             </div>
           </div>
@@ -796,7 +803,19 @@ const LayoutContent: React.FC<LayoutContentProps> = ({ children }) => {
               </li>
               <li className="flex items-start gap-2">
                 <MapPin className="w-4 h-4 mt-0.5 shrink-0" />
-                <span>{paymentSettings?.address || "123 Commerce Avenue, Lagos, Nigeria"}</span>
+                {paymentSettings?.address ? (
+                  <a
+                    href={getGoogleMapsDirectionsUrl(paymentSettings.address)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="hover:underline"
+                    title="Get Google Maps directions to this store"
+                  >
+                    {paymentSettings.address}
+                  </a>
+                ) : (
+                  <span>123 Commerce Avenue, Lagos, Nigeria</span>
+                )}
               </li>
               <li className="flex items-center gap-2">
                 <Mail className="w-4 h-4 shrink-0" /> <span>{paymentSettings?.email || "hello@mystore.com"}</span>

@@ -10,6 +10,7 @@ import {
 import { useStorefront } from "./StorefrontContext";
 import CleanUsersChatPage from "../chat/page";
 import FreshMarketHome from "./templates/fresh-market/FreshMarketHome";
+import StoreLocationMap from "@/components/StoreLocationMap";
 
 const imgUrl = (img: string) => {
   if (!img) return "https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=600&q=80";
@@ -508,6 +509,16 @@ export default function StorefrontHomePage() {
           </div>
         </div>
       </section>
+
+      {/* --- STORE LOCATION MAP --- */}
+      <StoreLocationMap
+        storeName={storeName}
+        address={paymentSettings?.address}
+        phone={chatPhone || paymentSettings?.phone}
+        email={paymentSettings?.email}
+        variant="default"
+        theme={selectedTheme}
+      />
 
       {/* --- CTA BOOKING --- */}
       <section style={{ borderTopColor: selectedTheme.border }} className="px-4 sm:px-6 md:px-16 py-12 sm:py-20 text-center border-t">

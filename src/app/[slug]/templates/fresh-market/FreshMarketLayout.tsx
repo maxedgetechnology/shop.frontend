@@ -33,6 +33,7 @@ import {
   isValidFreshImageSrc,
   buildWhatsAppInquiryUrl,
 } from "./aisleIcons";
+import { getGoogleMapsDirectionsUrl } from "@/lib/maps";
 
 interface FreshMarketLayoutProps {
   children: React.ReactNode;
@@ -130,11 +131,22 @@ export default function FreshMarketLayout({
         <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2 font-medium min-w-0">
             <Zap className="w-3.5 h-3.5 text-amber-400 shrink-0" />
-            <span className="truncate">
-              {paymentSettings?.address
-                ? paymentSettings.address
-                : `Fresh groceries & essentials from ${storeName}`}
-            </span>
+            {paymentSettings?.address ? (
+              <a
+                href={getGoogleMapsDirectionsUrl(paymentSettings.address)}
+                target="_blank"
+                rel="noopener noreferrer"
+                title="Get Google Maps directions to our store"
+                className="truncate hover:text-amber-300 underline decoration-emerald-400/50 underline-offset-2 transition inline-flex items-center gap-1"
+              >
+                <MapPin className="w-3 h-3 text-emerald-400 shrink-0" />
+                <span className="truncate">{paymentSettings.address}</span>
+              </a>
+            ) : (
+              <span className="truncate">
+                Fresh groceries &amp; essentials from {storeName}
+              </span>
+            )}
           </div>
 
           <p className="hidden md:flex items-center gap-2 text-emerald-200">
@@ -528,10 +540,15 @@ export default function FreshMarketLayout({
                 </p>
               )}
               {paymentSettings?.address && (
-                <p className="flex items-start gap-2">
+                <a
+                  href={getGoogleMapsDirectionsUrl(paymentSettings.address)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-start gap-2 hover:text-emerald-700 transition underline decoration-slate-300 underline-offset-2"
+                >
                   <MapPin className="w-3.5 h-3.5 text-emerald-600 shrink-0 mt-0.5" />
                   <span>{paymentSettings.address}</span>
-                </p>
+                </a>
               )}
             </div>
           </div>
@@ -577,10 +594,16 @@ export default function FreshMarketLayout({
                 </p>
               )}
               {paymentSettings?.address && (
-                <p className="flex items-start gap-2">
+                <a
+                  href={getGoogleMapsDirectionsUrl(paymentSettings.address)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-start gap-2 hover:text-emerald-300 transition underline decoration-slate-600 hover:decoration-emerald-400 underline-offset-2"
+                  title="Get Google Maps directions"
+                >
                   <MapPin className="w-3.5 h-3.5 text-emerald-400 shrink-0 mt-0.5" />
                   <span>{paymentSettings.address}</span>
-                </p>
+                </a>
               )}
             </div>
           </div>

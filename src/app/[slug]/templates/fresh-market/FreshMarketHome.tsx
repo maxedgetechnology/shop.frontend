@@ -19,6 +19,7 @@ import {
 import { useStorefront } from "../../StorefrontContext";
 import FreshMarketProductCard from "./FreshMarketProductCard";
 import { getAisleVisual, freshImgUrl, buildWhatsAppInquiryUrl } from "./aisleIcons";
+import StoreLocationMap from "@/components/StoreLocationMap";
 
 export default function FreshMarketHome() {
   const {
@@ -547,6 +548,15 @@ export default function FreshMarketHome() {
           </div>
         )}
       </section>
+
+      {/* ── 5.5 STORE LOCATION MAP VIEW ─────────────────────────────────────── */}
+      <StoreLocationMap
+        storeName={storeName}
+        address={paymentSettings?.address}
+        phone={effectivePhone}
+        email={paymentSettings?.email}
+        variant="fresh-market"
+      />
 
       {/* ── 6. WHY SHOP WITH US ─────────────────────────────────────────────── */}
       <section className="bg-white border-y border-slate-200/90 py-12 mt-4">

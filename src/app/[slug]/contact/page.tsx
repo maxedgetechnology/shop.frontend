@@ -1,11 +1,19 @@
 "use client";
 
 import React, { useState } from "react";
-import { Phone, Mail, MapPin, Clock } from "lucide-react";
+import { Phone, Mail, MapPin, Clock, Navigation } from "lucide-react";
 import { useStorefront } from "../StorefrontContext";
+import { getGoogleMapsDirectionsUrl } from "@/lib/maps";
+import StoreLocationMap from "@/components/StoreLocationMap";
 
 export default function StorefrontContactPage() {
-  const { paymentSettings, selectedTheme } = useStorefront();
+  const { config, paymentSettings, selectedTheme } = useStorefront();
+  const storeName =
+    paymentSettings?.businessName ||
+    config?.metaTitle?.split("|")[0]?.trim() ||
+    config?.slug ||
+    "Our Store";
+  const isFreshMarket = config?.template === "fresh-market";
 
   // Local contact form states
   const [contactNameInput, setContactNameInput] = useState("");
@@ -68,7 +76,29 @@ export default function StorefrontContactPage() {
               </div>
               <div>
                 <span className="text-[10px] text-[#7A8A85] block font-bold uppercase tracking-wider">Address</span>
-                <span className="font-bold text-[#1A3B32]">{paymentSettings?.address || "123 Food Street, Phoenix, AZ 85001"}</span>
+                {paymentSettings?.address ? (
+                  <div className="space-y-1.5">
+                    <a
+                      href={getGoogleMapsDirectionsUrl(paymentSettings.address)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="font-bold text-[#1A3B32] hover:underline block"
+                    >
+                      {paymentSettings.address}
+                    </a>
+                    <a
+                      href={getGoogleMapsDirectionsUrl(paymentSettings.address)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-700 hover:text-emerald-800"
+                    >
+                      <Navigation className="w-3.5 h-3.5" />
+                      <span>Get Directions on Google Maps</span>
+                    </a>
+                  </div>
+                ) : (
+                  <span className="font-bold text-[#1A3B32]">123 Food Street, Phoenix, AZ 85001</span>
+                )}
               </div>
             </div>
 
@@ -153,6 +183,20 @@ export default function StorefrontContactPage() {
           )}
         </div>
       </div>
+
+      {/* Embedded Store Location Map */}
+      {paymentSettings?.address && (
+        <div className="-mx-4 sm:-mx-6 md:-mx-16">
+          <StoreLocationMap
+            storeName={storeName}
+            address={paymentSettings.address}
+            phone={paymentSettings.phone}
+            email={paymentSettings.email}
+            variant={isFreshMarket ? "fresh-market" : "default"}
+            theme={selectedTheme}
+          />
+        </div>
+      )}
     </div>
   );
 }
