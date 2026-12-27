@@ -7,6 +7,7 @@ import { TextField } from "@/components/ui/TextField";
 import { Button } from "@/components/ui/Button";
 import { Snackbar } from "@/components/ui/Snackbar";
 import { Switch } from "@/components/ui/Switch";
+import GalleryManager from "@/components/dashboard/GalleryManager";
 import { Save, Clock, MapPin, Phone, Mail, CreditCard, Truck, Bell, User, Loader2, ShoppingBag, MessageCircle, Film } from "lucide-react";
 import { CURRENCIES } from "@/lib/currencies";
 
