@@ -33,7 +33,7 @@ export default function WebsitePage() {
   const [palette, setPalette] = useState<ThemePalette>("classic");
   const [fontFamily, setFontFamily] = useState("Playfair Display");
   const [primaryColor, setPrimaryColor] = useState("");
-  const [template, setTemplate] = useState<"default" | "fresh-market">("default");
+  const [template, setTemplate] = useState<"default" | "fresh-market" | "verde-market">("default");
   const [comingSoon, setComingSoon] = useState(false);
   const [comingSoonMessage, setComingSoonMessage] = useState("");
   const [themeType, setThemeType] = useState<"classic" | "fashion" | "minimal">("classic");
@@ -86,7 +86,13 @@ export default function WebsitePage() {
         setPalette(webData.palette ?? "classic");
         setFontFamily(webData.fontFamily ?? "Playfair Display");
         setPrimaryColor(webData.primaryColor ?? "");
-        setTemplate(webData.template === "fresh-market" ? "fresh-market" : "default");
+        setTemplate(
+          webData.template === "fresh-market"
+            ? "fresh-market"
+            : webData.template === "verde-market"
+            ? "verde-market"
+            : "default"
+        );
         setComingSoon(Boolean(webData.comingSoon));
         setComingSoonMessage(webData.comingSoonMessage ?? "");
         setThemeType(webData.themeType ?? "classic");
@@ -330,7 +336,7 @@ export default function WebsitePage() {
                 </span>
               </div>
 
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                 {[
                   {
                     id: "default" as const,
@@ -339,14 +345,25 @@ export default function WebsitePage() {
                     badgeClass: "bg-forest/10 text-forest",
                     desc: "All-purpose storefront template with Classic, Fashion Editorial, and Modern Minimalist aesthetics.",
                     accentPreview: "from-[#1B4235] to-[#2c5e4d]",
+                    tagLine: "Hero · Featured · Reviews",
                   },
                   {
                     id: "fresh-market" as const,
                     name: "Fresh Market",
-                    badge: "New",
+                    badge: "Grocery",
                     badgeClass: "bg-emerald-600 text-white",
-                    desc: "Supermarket & grocery template featuring an aisle navigation bar, live search, bento hero, quick-add steppers, saved list, and filterable catalog.",
+                    desc: "Supermarket & grocery template featuring an aisle navigation bar, live search, bento hero, quick-add steppers, and filterable catalog.",
                     accentPreview: "from-emerald-900 via-emerald-700 to-teal-700",
+                    tagLine: "Aisles · Search · Basket",
+                  },
+                  {
+                    id: "verde-market" as const,
+                    name: "Verde Market",
+                    badge: "New",
+                    badgeClass: "bg-[#E84A27] text-white",
+                    desc: "Bold neo-brutalist editorial supermarket template with forest & citrus-lime accents, dual marquees, aisle cards, and 3-view catalog.",
+                    accentPreview: "from-[#143627] via-[#143627] to-[#C6E853]",
+                    tagLine: "Editorial · Marquee · Aisles",
                   },
                 ].map((tpl) => {
                   const active = template === tpl.id;
@@ -364,8 +381,8 @@ export default function WebsitePage() {
                     >
                       <div className="space-y-2.5">
                         <div className={`h-14 w-full rounded-xl bg-gradient-to-r ${tpl.accentPreview} p-2.5 flex items-end justify-between`}>
-                          <span className="text-[10px] font-bold text-white/90 tracking-wide">
-                            {tpl.id === "fresh-market" ? "Aisles · Search · Basket" : "Hero · Featured · Reviews"}
+                          <span className="text-[10px] font-bold text-white/95 tracking-wide">
+                            {tpl.tagLine}
                           </span>
                           {active && (
                             <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-white text-forest text-[9px] font-extrabold shadow-xs">
@@ -991,6 +1008,95 @@ export default function WebsitePage() {
                     </div>
                     <footer className="bg-slate-950 text-slate-400 p-2.5 text-center text-[8px]">
                       © {new Date().getFullYear()} {businessName}
+                    </footer>
+                  </div>
+                ) : template === "verde-market" ? (
+                  <div className="w-full h-full overflow-y-auto overflow-x-hidden flex flex-col relative text-xs scrollbar-none pt-4 bg-[#FAF7F0] text-[#143627]">
+                    {/* Top Forest Bar */}
+                    <div className="bg-[#143627] text-[#FAF7F0] px-3 py-1.5 text-[7px] font-mono uppercase tracking-widest flex items-center justify-between">
+                      <span className="truncate">● FRESH DAILY GROCER</span>
+                      <span className="text-[#C6E853] font-bold shrink-0">OPEN DAILY</span>
+                    </div>
+                    {/* Sharp Bordered Header */}
+                    <header className="bg-[#FAF7F0] border-b-2 border-[#143627] px-3 py-2 flex items-center justify-between">
+                      <div className="flex items-center gap-1.5 min-w-0">
+                        <span className="w-5 h-5 bg-[#143627] text-[#C6E853] flex items-center justify-center font-serif text-xs font-bold shrink-0">
+                          {businessName.slice(0, 1).toUpperCase()}
+                        </span>
+                        <span className="font-bold text-[9px] uppercase tracking-wider truncate">{businessName}</span>
+                      </div>
+                      <span className="bg-[#143627] text-[#C6E853] px-2 py-0.5 font-mono text-[7px] font-bold uppercase shrink-0">
+                        Basket 00
+                      </span>
+                    </header>
+                    {/* Editorial Hero */}
+                    {showHero && (
+                      <div className="p-3 border-b-2 border-[#143627] space-y-2">
+                        <span className="inline-block bg-[#C6E853] border border-[#143627] px-2 py-0.5 font-mono text-[7px] font-bold uppercase">
+                          ✦ FRESH DAILY
+                        </span>
+                        <h3 className="font-serif text-base leading-none text-[#143627]">
+                          {heroTitle || businessName} <em className="italic text-[#E84A27]">Market.</em>
+                        </h3>
+                        <p className="text-[8px] text-[#56635B] line-clamp-2">
+                          {heroSubtitle || "Authentic groceries & daily essentials."}
+                        </p>
+                        <div className="flex gap-1.5">
+                          <span className="bg-[#143627] text-[#FAF7F0] px-2.5 py-1 font-mono text-[7px] uppercase font-bold">
+                            Walk Aisles ↗
+                          </span>
+                          <span className="border border-[#143627] bg-[#FAF7F0] px-2.5 py-1 font-mono text-[7px] uppercase font-bold">
+                            Picks
+                          </span>
+                        </div>
+                      </div>
+                    )}
+                    {/* Dual Marquee Strip */}
+                    <div className="bg-[#143627] text-[#C6E853] py-1 px-2 font-mono text-[7px] uppercase tracking-widest truncate">
+                      FRESH PRODUCE ✦ PANTRY STAPLES ✦ AUTHENTIC GOODS ✦
+                    </div>
+                    <div className="bg-[#C6E853] text-[#143627] py-1 px-2 font-mono text-[7px] font-bold uppercase tracking-widest truncate border-b-2 border-[#143627]">
+                      {businessName.toUpperCase()} ■ SHOP ALL AISLES ■
+                    </div>
+                    {/* Aisle Blocks */}
+                    <div className="p-2.5 grid grid-cols-3 gap-1.5">
+                      {[
+                        { label: "Aisle 01", bg: "bg-[#C6E853] text-[#143627]" },
+                        { label: "Aisle 02", bg: "bg-[#F2B705] text-[#143627]" },
+                        { label: "Aisle 03", bg: "bg-[#143627] text-[#FAF7F0]" },
+                      ].map((a) => (
+                        <div key={a.label} className={`border border-[#143627] p-2 ${a.bg}`}>
+                          <span className="block font-mono text-[6px] uppercase font-bold">{a.label}</span>
+                          <span className="block font-serif text-[10px] mt-1">Groceries</span>
+                        </div>
+                      ))}
+                    </div>
+                    {/* Bracketed Products */}
+                    <div className="px-2.5 pb-3 grid grid-cols-2 gap-2 flex-1">
+                      {(products.length > 0 ? products.slice(0, 2) : [
+                        { name: "Market Pick", price: 5.5 },
+                        { name: "Daily Staple", price: 8.99 },
+                      ]).map((item: any, idx: number) => (
+                        <div key={idx} className="border-2 border-[#143627] bg-[#FAF7F0] p-1.5 flex flex-col justify-between gap-1">
+                          <div className="h-10 bg-[#EFECE2] border border-[#143627] overflow-hidden">
+                            {item.img && isValidImageSrc(item.img) ? (
+                              <img src={item.img} alt={item.name} className="w-full h-full object-cover" />
+                            ) : null}
+                          </div>
+                          <p className="font-serif text-[10px] text-[#143627] truncate">{item.name}</p>
+                          <div className="flex items-center justify-between">
+                            <span className="font-mono text-[7px] font-bold">
+                              {item.price > 0 ? `£${Number(item.price).toFixed(2)}` : "CHAT"}
+                            </span>
+                            <span className="bg-[#C6E853] border border-[#143627] px-1.5 py-0.5 font-mono text-[6px] font-bold">
+                              ADD +
+                            </span>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                    <footer className="bg-[#143627] text-[#C6E853] p-2.5 text-center font-serif text-xs uppercase">
+                      {businessName}
                     </footer>
                   </div>
                 ) : (

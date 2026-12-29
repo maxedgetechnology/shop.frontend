@@ -9,6 +9,7 @@ import {
 import { useStorefront } from "../StorefrontContext";
 import CleanUsersChatPage from "../../chat/page";
 import FreshMarketShop from "../templates/fresh-market/FreshMarketShop";
+import VerdeMarketShop from "../templates/verde-market/VerdeMarketShop";
 
 const imgUrl = (img: string) => {
   if (!img) return "https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=600&q=80";
@@ -165,6 +166,13 @@ export default function StorefrontProductsPage() {
     return (
       <Suspense fallback={<div className="min-h-screen bg-[#F7FAF8]" />}>
         <FreshMarketShop />
+      </Suspense>
+    );
+  }
+  if (config?.template === "verde-market") {
+    return (
+      <Suspense fallback={<div className="min-h-screen bg-[#FAF7F0]" />}>
+        <VerdeMarketShop />
       </Suspense>
     );
   }

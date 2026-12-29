@@ -13,6 +13,7 @@ import { StorefrontProvider, useStorefront, palettes } from "./StorefrontContext
 import GoogleLoginButton from "../../components/GoogleLoginButton";
 import StorefrontInstallPrompt from "./StorefrontInstallPrompt";
 import FreshMarketLayout from "./templates/fresh-market/FreshMarketLayout";
+import VerdeMarketLayout from "./templates/verde-market/VerdeMarketLayout";
 import ComingSoonScreen from "../../components/ComingSoonScreen";
 import { getGoogleMapsDirectionsUrl } from "@/lib/maps";
 
@@ -284,11 +285,13 @@ const LayoutContent: React.FC<LayoutContentProps> = ({ children }) => {
   }
 
   const isFreshMarket = config.template === "fresh-market";
+  const isVerdeMarket = config.template === "verde-market";
+  const isCustomTemplate = isFreshMarket || isVerdeMarket;
 
   return (
     <div
       style={
-        isFreshMarket
+        isCustomTemplate
           ? undefined
           : {
               backgroundColor: selectedTheme.bg,
@@ -297,13 +300,13 @@ const LayoutContent: React.FC<LayoutContentProps> = ({ children }) => {
             }
       }
       className={
-        isFreshMarket
+        isCustomTemplate
           ? "min-h-screen flex flex-col"
           : "min-h-screen flex flex-col font-sans selection:bg-[#EAA542] selection:text-white transition-colors duration-300"
       }
     >
       {/* Dynamic Font Loader Link (Default template) */}
-      {!isFreshMarket && (
+      {!isCustomTemplate && (
         <link
           rel="stylesheet"
           href={`https://fonts.googleapis.com/css2?family=${selectedFont.replace(" ", "+")}:wght@300;400;500;600;700&display=swap`}
@@ -319,7 +322,7 @@ const LayoutContent: React.FC<LayoutContentProps> = ({ children }) => {
       <link rel="apple-touch-icon" href={config.logoImg || "/my247shop-logo.png"} />
 
       {/* Dynamic Style Overrides for Custom Primary Color & Border Radius (Default template only) */}
-      {!isFreshMarket && (
+      {!isCustomTemplate && (
       <style>{`
         ${config.borderRadius === 'none' ? `
           .rounded-3xl, .rounded-2xl, .rounded-xl, .rounded-lg, .rounded-md, .rounded-full, .rounded-\\[2\\.5rem\\], .rounded-\\[2rem\\], .rounded-full {
@@ -448,6 +451,10 @@ const LayoutContent: React.FC<LayoutContentProps> = ({ children }) => {
         <FreshMarketLayout hasActiveLiveStream={hasActiveLiveStream}>
           {children}
         </FreshMarketLayout>
+      ) : isVerdeMarket ? (
+        <VerdeMarketLayout hasActiveLiveStream={hasActiveLiveStream}>
+          {children}
+        </VerdeMarketLayout>
       ) : (
       <>
       {/* --- HEADER --- */}

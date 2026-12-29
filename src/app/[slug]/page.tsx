@@ -10,6 +10,7 @@ import {
 import { useStorefront } from "./StorefrontContext";
 import CleanUsersChatPage from "../chat/page";
 import FreshMarketHome from "./templates/fresh-market/FreshMarketHome";
+import VerdeMarketHome from "./templates/verde-market/VerdeMarketHome";
 import StoreLocationMap from "@/components/StoreLocationMap";
 
 const imgUrl = (img: string) => {
@@ -74,6 +75,9 @@ export default function StorefrontHomePage() {
 
   if (config?.template === "fresh-market") {
     return <FreshMarketHome />;
+  }
+  if (config?.template === "verde-market") {
+    return <VerdeMarketHome />;
   }
 
   return (

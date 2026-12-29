@@ -18,7 +18,7 @@ export interface SiteConfig {
   userId: string;
   slug: string;
   primaryColor?: string;
-  template?: "default" | "fresh-market";
+  template?: "default" | "fresh-market" | "verde-market";
   comingSoon?: boolean;
   comingSoonMessage?: string;
   themeType?: "classic" | "fashion" | "minimal";
