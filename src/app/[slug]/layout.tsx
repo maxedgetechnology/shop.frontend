@@ -15,6 +15,7 @@ import StorefrontInstallPrompt from "./StorefrontInstallPrompt";
 import FreshMarketLayout from "./templates/fresh-market/FreshMarketLayout";
 import VerdeMarketLayout from "./templates/verde-market/VerdeMarketLayout";
 import ComingSoonScreen from "../../components/ComingSoonScreen";
+import AskQuestionWhatsAppButton from "../../components/AskQuestionWhatsAppButton";
 import { getGoogleMapsDirectionsUrl } from "@/lib/maps";
 
 interface LayoutContentProps {
@@ -1819,137 +1820,11 @@ const LayoutContent: React.FC<LayoutContentProps> = ({ children }) => {
         </div>
       )}
 
-      {/* --- PRODUCT DETAILS MODAL --- */}
-      {selectedProductForDetails && (() => {
-        const prod = selectedProductForDetails;
-        const resolvedImg = isValidImageSrc(prod.img)
-          ? prod.img
-          : prod.img
-            ? `https://images.unsplash.com/${prod.img}?auto=format&fit=crop&w=800&q=80`
-            : "https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=800&q=80";
-
-        const prodCategory = categories.find(c => c._id === prod.categoryId)?.name || "Store Item";
-
-        return (
-          <div className="fixed inset-0 z-55 flex items-center justify-center p-4 sm:p-6 overflow-y-auto">
-            <div className="fixed inset-0 bg-black/75 backdrop-blur-xs transition-opacity duration-300" onClick={() => setSelectedProductForDetails(null)} />
-
-            <div 
-              style={{ backgroundColor: selectedTheme.cardBg, borderColor: selectedTheme.border }}
-              className="w-full max-w-2xl rounded-2xl sm:rounded-[2.5rem] border overflow-hidden relative z-10 shadow-2xl flex flex-col md:flex-row transition-all duration-300 max-h-[92vh] md:max-h-[85vh] text-[#1A3B32]"
-            >
-              {/* Close Button */}
-              <button
-                onClick={() => setSelectedProductForDetails(null)}
-                style={{ backgroundColor: selectedTheme.cardBg, borderColor: selectedTheme.border }}
-                className="absolute top-3 right-3 sm:top-4 sm:right-4 z-20 w-8 h-8 rounded-full border flex items-center justify-center text-[#7A8A85] hover:text-[#1A3B32] cursor-pointer shadow-sm hover:scale-105 transition-all"
-              >
-                <X className="w-4 h-4" />
-              </button>
-
-              {/* Left Column: Image */}
-              <div className="w-full md:w-1/2 h-44 sm:h-56 md:h-full relative overflow-hidden bg-slate-50 shrink-0">
-                <img
-                  src={resolvedImg}
-                  alt={prod.name}
-                  className="w-full h-full object-cover"
-                />
-                {prod.featured && (
-                  <span
-                    style={{ backgroundColor: selectedTheme.accent, color: "#FFF" }}
-                    className="absolute top-4 left-4 text-[9px] font-bold tracking-widest uppercase px-3 py-1 rounded-full shadow-sm"
-                  >
-                    Top Pick
-                  </span>
-                )}
-              </div>
-
-              {/* Right Column: Information & Actions */}
-              <div className="w-full md:w-1/2 p-4 sm:p-6 md:p-8 flex flex-col justify-between overflow-y-auto h-full">
-                <div className="space-y-4">
-                  <div className="space-y-1">
-                    <span style={{ color: selectedTheme.accent }} className="text-[10px] font-bold uppercase tracking-widest block">
-                      {prodCategory}
-                    </span>
-                    <h3 style={{ color: selectedTheme.textForest }} className="font-serif text-2xl md:text-3xl font-bold leading-tight">
-                      {prod.name}
-                    </h3>
-                  </div>
-
-                  {!showPrices || !prod.price || prod.price === 0 ? (
-                    <span style={{ color: selectedTheme.textForest }} className="text-lg font-semibold opacity-75 block">
-                      Chat for Price
-                    </span>
-                  ) : (
-                    <span style={{ color: selectedTheme.textForest }} className="text-2xl font-bold block">
-                      {currencySymbol}{prod.price.toFixed(2)}
-                    </span>
-                  )}
-
-                  <div className="border-t border-gray-100 pt-3">
-                    <p style={{ color: selectedTheme.textMuted }} className="text-xs leading-relaxed">
-                      {prod.desc || "Premium quality product, carefully curated for our store."}
-                    </p>
-                  </div>
-                </div>
-
-                <div className="space-y-4 pt-6 border-t border-gray-100 mt-6">
-                  {!showPrices || !prod.price || prod.price === 0 ? (
-                    <button
-                      onClick={() => {
-                        const cleanPhone = (chatPhone || paymentSettings?.phone || '').replace(/\D/g, '');
-                        const url = `https://wa.me/${cleanPhone}?text=${encodeURIComponent(`Hi, I am interested in "${prod.name}" and would like to get the price.`)}`;
-                        window.open(url, '_blank');
-                        setSelectedProductForDetails(null);
-                      }}
-                      style={{ backgroundColor: "#25D366", color: "#FFF" }}
-                      className="w-full py-3.5 rounded-full text-xs font-bold hover:opacity-90 hover:scale-101 transition-all shadow-md flex items-center justify-center gap-1.5 cursor-pointer border-none"
-                    >
-                      Chat to Buy 💬
-                    </button>
-                  ) : (
-                    <>
-                      {/* Quantity Selector */}
-                      <div className="flex items-center justify-between text-xs">
-                        <span style={{ color: selectedTheme.textMuted }} className="font-bold uppercase tracking-wider">Quantity</span>
-                        <div style={{ borderColor: selectedTheme.border }} className="flex items-center border rounded-full overflow-hidden bg-white">
-                          <button
-                            type="button"
-                            onClick={() => setDetailQty(q => Math.max(1, q - 1))}
-                            className="px-3 py-1.5 hover:bg-gray-50 text-gray-500 font-bold transition-colors cursor-pointer"
-                          >
-                            <Minus className="w-3.5 h-3.5" />
-                          </button>
-                          <span className="px-3 font-bold text-center min-w-[2.5rem]">{detailQty}</span>
-                          <button
-                            type="button"
-                            onClick={() => setDetailQty(q => q + 1)}
-                            className="px-3 py-1.5 hover:bg-gray-50 text-gray-500 font-bold transition-colors cursor-pointer"
-                          >
-                            <Plus className="w-3.5 h-3.5" />
-                          </button>
-                        </div>
-                      </div>
-
-                      {/* Add to Cart Button */}
-                      <button
-                        onClick={() => {
-                          addToCart(prod, detailQty);
-                          setSelectedProductForDetails(null);
-                        }}
-                        style={{ backgroundColor: selectedTheme.buttonBg, color: selectedTheme.buttonText }}
-                        className="w-full py-3.5 rounded-full text-xs font-bold hover:opacity-90 hover:scale-101 transition-all shadow-md flex items-center justify-center gap-1.5 cursor-pointer"
-                      >
-                        <Plus className="w-3.5 h-3.5" /> Add to Cart ({(prod.price * detailQty).toFixed(2)})
-                      </button>
-                    </>
-                  )}
-                </div>
-              </div>
-            </div>
-          </div>
-        );
-      })()}
+      {/* Floating Storefront "Ask a Question" WhatsApp Button */}
+      <AskQuestionWhatsAppButton
+        storeName={storeName}
+        phone={chatPhone || paymentSettings?.phone}
+      />
 
       {/* Dynamic PWA Install Prompt Banner & Breakout Modal */}
       <StorefrontInstallPrompt />

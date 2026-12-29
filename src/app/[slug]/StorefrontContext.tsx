@@ -2,6 +2,7 @@
 
 import { apiUrl } from "@/lib/api";
 import React, { createContext, useContext, useState, useEffect } from "react";
+import { useRouter } from "next/navigation";
 import { getCurrencySymbol } from "@/lib/currencies";
 
 export type ThemePalette = "classic" | "warm" | "dark";
@@ -293,6 +294,7 @@ const safeStorage = {
 };
 
 export const StorefrontProvider: React.FC<{ slug: string; children: React.ReactNode }> = ({ slug, children }) => {
+  const router = useRouter();
   const [config, setConfig] = useState<SiteConfig | null>(null);
   const [categories, setCategories] = useState<Category[]>([]);
   const [products, setProducts] = useState<Product[]>([]);
@@ -302,7 +304,13 @@ export const StorefrontProvider: React.FC<{ slug: string; children: React.ReactN
 
   const [cart, setCart] = useState<CartItem[]>([]);
   const [cartOpen, setCartOpen] = useState(false);
-  const [selectedProductForDetails, setSelectedProductForDetails] = useState<Product | null>(null);
+  const [selectedProductForDetails, setSelectedProductForDetailsState] = useState<Product | null>(null);
+  const setSelectedProductForDetails = (product: Product | null) => {
+    setSelectedProductForDetailsState(product);
+    if (product && slug) {
+      router.push(`/${slug}/products/${product._id}`);
+    }
+  };
   const [customer, setCustomer] = useState<any>(null);
   const [paymentMethod, setPaymentMethod] = useState("Pay on Delivery");
   const [copiedBank, setCopiedBank] = useState(false);

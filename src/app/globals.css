@@ -1,5 +1,10 @@
 @import "tailwindcss";
 
+:root {
+  --font-inter: "Inter", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-eb-garamond: "EB Garamond", Georgia, serif;
+}
+
 @theme {
   /* Behance Blue Theme Palette Mapping */
   --color-forest: #1769FF;        /* Behance Blue (Primary) */
